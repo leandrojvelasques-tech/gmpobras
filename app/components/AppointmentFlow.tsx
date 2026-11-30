@@ -2,13 +2,14 @@
 
 import { HeaderLogo } from './HeaderLogo';
 import { useEffect, useRef, useState } from 'react';
-import { ArrowLeft, ArrowRight, CalendarDays, Check, ChevronLeft, ChevronRight, Clock3, MapPin, Video, Lightbulb, House, Wallet, FileText } from 'lucide-react';
+import { ArrowLeft, ArrowRight, CalendarDays, Check, ChevronLeft, ChevronRight, Clock3, MapPin, Video, Lightbulb, House, Wallet, FileText, MessageCircle } from 'lucide-react';
 import Image from 'next/image';
 import { argentinaDate, availableTimes, firstAvailableDate, formatAppointmentDate, lastBookingMonth, nextAvailableSlots } from '../../lib/appointment-schedule.mjs';
 import { ProjectCards } from './ProjectCards';
 import { FaqList } from './FaqList';
 import { SiteFooter } from './SiteFooter';
 import { bookingFaqs } from '../data/faqs';
+import { projects } from '../data/projects';
 import { whatsappUrl, whatsappDisplay, contactEmail } from '../../lib/contact';
 import { readBookingReceipt, bookingReceiptKey } from '../../lib/booking-receipt.mjs';
 import { googleCalendarLink } from '../../lib/appointment-email.mjs';
@@ -19,6 +20,9 @@ const projectStages = ['Todavía es una idea inicial', 'Ya tengo terreno o inmue
 const initialDetails = { projectType: '', city: '', address: '', projectDetail: '', stage: '', budget: '', materialLink: '' };
 const officeAddress = 'Ramos Mejía 298 · Comodoro Rivadavia';
 const officeMapUrl = 'https://www.google.com/maps/dir/?api=1&destination=Ramos+Mej%C3%ADa+298%2C+Comodoro+Rivadavia%2C+Chubut';
+const featuredProject = projects.find(project => project.slug === 'vivienda-gabriel-ambrozy');
+const projectWhatsAppUrl = `${whatsappUrl}?text=${encodeURIComponent('Hola, Gustavo. Quiero consultar por una obra en ___')}`;
+const scheduleWhatsAppUrl = `${whatsappUrl}?text=${encodeURIComponent('Hola, Gustavo. Quisiera coordinar una consulta en otro horario. ¿Podemos buscar una opción?')}`;
 
 export function AppointmentFlow({ thankYou = false, preview = false }: { thankYou?: boolean; preview?: boolean }) {
   const [selectedDate, setSelectedDate] = useState('');
@@ -107,6 +111,15 @@ export function AppointmentFlow({ thankYou = false, preview = false }: { thankYo
   const monthLabel = month ? new Intl.DateTimeFormat('es-AR', { month: 'long', year: 'numeric', timeZone: 'UTC' }).format(new Date(`${month}-01T12:00:00Z`)) : '';
   const times = selectedDate && availabilityReady ? availableTimes(selectedDate, booked) : [];
   const upcomingSlots = availabilityReady ? nextAvailableSlots(booked) : [];
+  const availabilityFailed = Boolean(availabilityError) && !availabilityLoading;
+  const noUpcomingSlots = availabilityReady && !upcomingSlots.length;
+
+  function trackWhatsAppClick(placement: 'intro' | 'horarios') {
+    if (preview) return;
+    const analytics = window as typeof window & { gtag?: (...args: unknown[]) => void };
+    analytics.gtag?.('event', 'agenda_whatsapp_click', { placement });
+  }
+
   function changeMonth(offset: number) {
     const [year, monthNumber] = month.split('-').map(Number);
     const date = new Date(Date.UTC(year, monthNumber - 1 + offset, 1));
@@ -173,13 +186,27 @@ export function AppointmentFlow({ thankYou = false, preview = false }: { thankYo
           <div className="booking-intro-copy">
             <p className="section-kicker section-kicker-light">Consulta inicial · Sin costo</p>
             <h1>{thankYou ? 'Gracias por agendar tu cita.' : 'Consultá por tu obra con Gustavo.'}</h1>
-            <p>{thankYou ? 'Encontrá acá los datos de tu consulta con Gustavo.' : 'Conversá con Gustavo sobre tu vivienda, ampliación o local en Comodoro Rivadavia o Rada Tilly.'}</p>
-            {!thankYou && <p className="booking-stage-note">Podés consultar en cualquier etapa, aunque todavía no tengas planos o la obra ya esté iniciada. <strong>La consulta inicial no tiene costo.</strong></p>}
+            <p>{thankYou ? 'Encontrá acá los datos de tu consulta con Gustavo.' : '¿Tenés dudas sobre tu proyecto o sobre cómo empezar?'}</p>
             {thankYou && <>
               <div className="booking-budget-note"><strong>Presupuestos en 72 horas</strong><span>Después de la consulta.</span></div>
               <div className="booking-facts"><span><Clock3 size={17} aria-hidden="true" />45 minutos</span><span><MapPin size={17} aria-hidden="true" />Comodoro Rivadavia · Rada Tilly</span></div>
             </>}
 
+            {!thankYou && (
+              <div className="booking-intro-actions">
+                <a className="button booking-intro-schedule" href="#elegir-turno"><CalendarDays size={18} aria-hidden="true" /> Elegir horario</a>
+                <a className="button booking-intro-whatsapp" href={projectWhatsAppUrl} target="_blank" rel="noreferrer" onClick={() => trackWhatsAppClick('intro')}><MessageCircle size={18} aria-hidden="true" /> Consultar por WhatsApp</a>
+              </div>
+            )}
+            {!thankYou && featuredProject?.heroImage && (
+              <a className="booking-featured-project" href={`/proyectos/${featuredProject.slug}`}>
+                <span className="booking-featured-photo">
+                  <Image src={featuredProject.heroImage.src} alt={featuredProject.heroImage.alt} fill sizes="104px" />
+                </span>
+                <span className="booking-featured-copy"><strong>Vivienda familiar con Cassaforma</strong><span>Ver obra y fotos <ArrowRight size={16} aria-hidden="true" /></span></span>
+              </a>
+            )}
+            {!thankYou && <p className="booking-stage-note">Podés consultar en cualquier etapa, aunque todavía no tengas planos o la obra ya esté iniciada. <strong>La consulta inicial no tiene costo.</strong></p>}
           </div>
           <figure className="booking-photo">
             <Image src={thankYou ? "/gustavo-pinto-atendiendo-consulta.webp" : "/gustavo-pinto-explicando-plano-gmp-obras.webp"} alt={thankYou ? "Gustavo Pinto atiende una consulta en su oficina." : "Gustavo Pinto revisa un plano junto a un cliente en la oficina de GMP Obras."} width={1200} height={1600} unoptimized priority />
@@ -223,15 +250,20 @@ export function AppointmentFlow({ thankYou = false, preview = false }: { thankYo
               <p className="booking-lead">45 minutos con Gustavo. Presencial en Ramos Mejía 298 o por Google Meet.</p>
               <div className="booking-upcoming" aria-label="Próximos horarios disponibles">
                 {!availabilityReady && (!availabilityError || availabilityLoading) && <p role="status">Consultando horarios…</p>}
-                {availabilityError && <div><p role="alert" className="booking-submit-error">{availabilityError}</p><button type="button" className="booking-text-button" disabled={availabilityLoading} onClick={() => void refreshAvailability()}>{availabilityLoading ? 'Consultando horarios…' : 'Volver a consultar horarios'}</button></div>}
-                {availabilityReady && !upcomingSlots.length && <p>No hay horarios disponibles por ahora. Escribinos para coordinar.</p>}
+                {availabilityFailed && <button type="button" className="booking-text-button booking-retry" onClick={() => void refreshAvailability()}>Volver a consultar horarios</button>}
                 {upcomingSlots.map((slot) => <button type="button" key={`${slot.date}-${slot.time}`} aria-pressed={selectedDate === slot.date && selectedTime === slot.time} onClick={() => { setSelectedDate(slot.date); setMonth(slot.date.slice(0, 7)); setSelectedTime(slot.time); setError(''); }}>
                   <CalendarDays size={20} aria-hidden="true" /><span>{formatAppointmentDate(slot.date)}<strong>{slot.time} h</strong></span><ArrowRight size={18} aria-hidden="true" />
                 </button>)}
               </div>
-              <button type="button" className="booking-text-button" aria-expanded={showCalendar} aria-controls="booking-full-calendar" onClick={() => setShowCalendar(!showCalendar)}>{showCalendar ? 'Ocultar calendario' : 'Ver más días y horarios'}<CalendarDays size={17} aria-hidden="true" /></button>
-              <small className="booking-zone">Hora de Argentina (UTC−3)</small>
-              {showCalendar && <div id="booking-full-calendar" className="booking-calendar-layout">
+              {upcomingSlots.length > 0 && <>
+                <button type="button" className="booking-text-button" aria-expanded={showCalendar} aria-controls={showCalendar ? 'booking-full-calendar' : undefined} onClick={() => setShowCalendar(!showCalendar)}>{showCalendar ? 'Ocultar calendario' : 'Ver más días y horarios'}<CalendarDays size={17} aria-hidden="true" /></button>
+                <small className="booking-zone">Hora de Argentina (UTC−3)</small>
+              </>}
+              <div className="booking-alternative">
+                {availabilityFailed ? <strong role="alert">No pudimos consultar los horarios.</strong> : noUpcomingSlots ? <strong role="status">No hay turnos disponibles por ahora.</strong> : <strong>¿No te sirven estos horarios?</strong>}
+                <a href={scheduleWhatsAppUrl} target="_blank" rel="noreferrer" onClick={() => trackWhatsAppClick('horarios')}><MessageCircle size={18} aria-hidden="true" /> Coordinar otro horario por WhatsApp</a>
+              </div>
+              {upcomingSlots.length > 0 && showCalendar && <div id="booking-full-calendar" className="booking-calendar-layout">
                 <div className="booking-calendar">
                   <p className="booking-calendar-hours">Lunes, miércoles y viernes · 09:00 o 11:00</p>
                   <div className="booking-month"><h3 aria-live="polite">{monthLabel}</h3><div><button type="button" aria-label="Mes anterior" disabled={!month || month <= today.slice(0, 7)} onClick={() => changeMonth(-1)}><ChevronLeft size={20} /></button><button type="button" aria-label="Mes siguiente" disabled={!month || month >= lastBookingMonth()} onClick={() => changeMonth(1)}><ChevronRight size={20} /></button></div></div>
@@ -242,7 +274,6 @@ export function AppointmentFlow({ thankYou = false, preview = false }: { thankYo
                 </div>
                 <div className="booking-times"><h3>{!availabilityReady ? 'Consultando horarios…' : selectedDate ? formatAppointmentDate(selectedDate) : 'Elegí un día'}</h3><p>Horarios disponibles</p>{times.map((time) => <button key={time} type="button" aria-pressed={selectedTime === time} className={selectedTime === time ? 'is-selected' : ''} onClick={() => { setSelectedTime(time); setError(''); }}><Clock3 size={16} aria-hidden="true" />{time}<ArrowRight size={16} aria-hidden="true" /></button>)}<small>45 minutos por consulta</small></div>
               </div>}
-              <div className="booking-alternative"><strong>¿No te sirven estos horarios?</strong><a href={`${whatsappUrl}?text=${encodeURIComponent('Hola Gustavo, quisiera coordinar una consulta, pero no puedo en los horarios de la web. ¿Podemos buscar otra opción?')}`} target="_blank" rel="noreferrer">Consultá otra opción por WhatsApp <ArrowRight size={16} aria-hidden="true" /></a></div>
               {error && <p role="alert" className="booking-submit-error">{error}</p>}
               {selectedTime ? <form className="booking-contact-form booking-step" onSubmit={submitRequest}>
                 <h3 ref={contactHeading} tabIndex={-1}>Tus datos para la consulta</h3>

@@ -1082,8 +1082,27 @@ a:focus-visible, button:focus-visible, video:focus-visible { outline: 3px solid 
 .booking-improved .booking-text-button { margin-top: 12px; }
 .booking-improved .booking-zone { margin-top: 6px; }
 .booking-improved .booking-calendar-layout { margin-top: 24px; padding-top: 24px; border-top: 1px solid #d8dce4; }
-.booking-alternative { display: grid; gap: 10px; margin-top: 24px; padding-top: 22px; border-top: 1px solid #d8dce4; font-size: 14px; }
-.booking-alternative a { display: inline-flex; align-items: center; gap: 7px; min-height: 36px; color: var(--blue); text-decoration: underline; text-underline-offset: 4px; }
+.booking-intro-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
+.booking-intro-actions .button { min-height: 48px; justify-content: center; padding: 10px 14px; font-size: 14px; }
+.booking-intro-schedule { background: #fff; color: var(--blue-deep); }
+.booking-intro-whatsapp { border: 1px solid #b2c2dd; color: #fff; }
+.booking-intro-schedule:hover, .booking-intro-whatsapp:hover { background: #eaf0fa; color: var(--blue-deep); }
+.booking-featured-project { display: flex; align-items: center; gap: 14px; width: fit-content; max-width: 100%; margin-top: 18px; border: 1px solid #798ead; color: #fff; }
+.booking-featured-photo { position: relative; width: 104px; min-height: 74px; align-self: stretch; flex: 0 0 104px; }
+.booking-featured-photo img { object-fit: cover; }
+.booking-featured-copy { display: grid; gap: 5px; padding: 10px 12px 10px 0; font-size: 14px; line-height: 1.35; }
+.booking-featured-copy > span { display: flex; align-items: center; gap: 5px; color: #dce7fa; }
+.booking-featured-project:hover .booking-featured-copy > span { text-decoration: underline; }
+.booking-intro-actions a:focus-visible, .booking-featured-project:focus-visible { outline: 2px solid white; outline-offset: 3px; }
+.booking-alternative { display: grid; justify-items: start; gap: 10px; margin-top: 20px; padding: 16px; border: 1px solid #bcccd9; background: #f1f6fa; color: var(--blue-deep); }
+.booking-alternative a { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 8px 12px; background: var(--blue-deep); color: #fff; font-size: 14px; font-weight: 700; line-height: 1.35; }
+.booking-alternative a:hover { background: var(--blue); }
+.booking-alternative a svg { flex: none; }
+.booking-upcoming > .booking-retry { justify-self: start; width: auto; min-height: 44px; margin: 0; padding: 8px 12px; }
+@media (max-width: 520px) {
+  .booking-intro-actions { display: grid; }
+  .booking-featured-project { width: 100%; }
+}
 @media (max-width: 760px) {
   .booking-improved .booking-intro { padding: 30px 24px; }
   .booking-improved .booking-intro-copy { padding-right: 0; }
@@ -1099,7 +1118,7 @@ a:focus-visible, button:focus-visible, video:focus-visible { outline: 3px solid 
 .booking-improved .booking-layout { min-height: 0; }
 .booking-improved .booking-intro { align-content: start; gap: 32px; padding-block: 64px; }
 .booking-improved .booking-intro h1 { font-size: clamp(36px,3.5vw,52px); }
-.booking-improved .booking-card { align-self: center; box-shadow: none; }
+.booking-improved .booking-card { align-self: start; box-shadow: none; }
 .booking-explained { padding: 64px clamp(24px,7.3vw,112px); background: white; }
 .booking-explained h2, .booking-evidence-heading h2 { margin: 0 0 28px; color: var(--blue-deep); font-size: clamp(28px,3vw,40px); font-weight: 400; line-height: 1.15; letter-spacing: -.03em; }
 .booking-budget-summary { display: flex; flex-wrap: wrap; gap: 8px 18px; margin: 32px 0 0; padding-top: 24px; border-top: 1px solid #d8dce4; font-size: 14px; }
