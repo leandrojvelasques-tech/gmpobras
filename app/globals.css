@@ -1084,24 +1084,15 @@ a:focus-visible, button:focus-visible, video:focus-visible { outline: 3px solid 
 .booking-improved .booking-calendar-layout { margin-top: 24px; padding-top: 24px; border-top: 1px solid #d8dce4; }
 .booking-intro-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
 .booking-intro-actions .button { min-height: 48px; justify-content: center; padding: 10px 14px; font-size: 14px; }
-.booking-intro-schedule { background: #fff; color: var(--blue-deep); }
-.booking-intro-whatsapp { border: 1px solid #b2c2dd; color: #fff; }
-.booking-intro-schedule:hover, .booking-intro-whatsapp:hover { background: #eaf0fa; color: var(--blue-deep); }
-.booking-featured-project { display: flex; align-items: center; gap: 14px; width: fit-content; max-width: 100%; margin-top: 18px; border: 1px solid #798ead; color: #fff; }
-.booking-featured-photo { position: relative; width: 104px; min-height: 74px; align-self: stretch; flex: 0 0 104px; }
-.booking-featured-photo img { object-fit: cover; }
-.booking-featured-copy { display: grid; gap: 5px; padding: 10px 12px 10px 0; font-size: 14px; line-height: 1.35; }
-.booking-featured-copy > span { display: flex; align-items: center; gap: 5px; color: #dce7fa; }
-.booking-featured-project:hover .booking-featured-copy > span { text-decoration: underline; }
-.booking-intro-actions a:focus-visible, .booking-featured-project:focus-visible { outline: 2px solid white; outline-offset: 3px; }
+.booking-green-action { background: #167c43; color: #fff; }
+.booking-green-action:hover { background: #116335; }
+.booking-intro-actions a:focus-visible { outline: 2px solid white; outline-offset: 3px; }
 .booking-alternative { display: grid; justify-items: start; gap: 10px; margin-top: 20px; padding: 16px; border: 1px solid #bcccd9; background: #f1f6fa; color: var(--blue-deep); }
-.booking-alternative a { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 8px 12px; background: var(--blue-deep); color: #fff; font-size: 14px; font-weight: 700; line-height: 1.35; }
-.booking-alternative a:hover { background: var(--blue); }
+.booking-alternative a { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 8px 12px; font-size: 14px; font-weight: 700; line-height: 1.35; }
 .booking-alternative a svg { flex: none; }
 .booking-upcoming > .booking-retry { justify-self: start; width: auto; min-height: 44px; margin: 0; padding: 8px 12px; }
 @media (max-width: 520px) {
   .booking-intro-actions { display: grid; }
-  .booking-featured-project { width: 100%; }
 }
 @media (max-width: 760px) {
   .booking-improved .booking-intro { padding: 30px 24px; }
@@ -1116,10 +1107,10 @@ a:focus-visible, button:focus-visible, video:focus-visible { outline: 3px solid 
 
 /* Revision: keep scheduling above, explanation and projects below. */
 .booking-improved .booking-layout { min-height: 0; }
-.booking-improved .booking-intro { align-content: start; gap: 32px; padding-block: 64px; }
+.booking-improved .booking-intro { align-content: start; gap: 32px; padding-block: 44px; }
 .booking-improved .booking-intro h1 { font-size: clamp(36px,3.5vw,52px); }
 .booking-improved .booking-card { align-self: start; box-shadow: none; }
-.booking-explained { padding: 64px clamp(24px,7.3vw,112px); background: white; }
+.booking-explained { padding: 28px clamp(24px,7.3vw,112px) 32px; background: white; }
 .booking-explained h2, .booking-evidence-heading h2 { margin: 0 0 28px; color: var(--blue-deep); font-size: clamp(28px,3vw,40px); font-weight: 400; line-height: 1.15; letter-spacing: -.03em; }
 .booking-budget-summary { display: flex; flex-wrap: wrap; gap: 8px 18px; margin: 32px 0 0; padding-top: 24px; border-top: 1px solid #d8dce4; font-size: 14px; }
 .booking-budget-summary span { color: #626873; }
@@ -1129,10 +1120,10 @@ a:focus-visible, button:focus-visible, video:focus-visible { outline: 3px solid 
 .booking-evidence-heading > p:last-child { margin: 0; color: #626873; font-size: 16px; }
 @media (max-width: 760px) {
   .booking-improved .booking-intro { align-content: start; padding: 30px 24px; gap: 20px; }
-  .booking-improved .booking-card { margin-block: 24px; }
+  .booking-improved .booking-card { margin-block: 20px 0; }
   .booking-improved .booking-intro h1 { font-size: clamp(32px,8vw,42px); }
   .booking-improved .booking-intro-copy > p:not(.section-kicker) { margin-bottom: 12px; }
-  .booking-explained { padding: 40px 24px; }
+  .booking-explained { padding: 24px; }
   .booking-evidence { padding-top: 40px; }
   .booking-evidence-heading { padding: 0 24px 28px; }
 }
@@ -1162,16 +1153,7 @@ a:focus-visible, button:focus-visible, video:focus-visible { outline: 3px solid 
 .booking-improved .booking-intro-copy > .booking-stage-note { margin: 24px 0 0; padding-top: 20px; border-top: 1px solid rgba(255,255,255,.2); font-size: 15px; line-height: 1.6; }
 .booking-stage-note strong { display: block; margin-top: 8px; color: white; }
 
-.booking-faq { padding: 64px clamp(24px,7.3vw,112px); background: white; }
-.booking-faq-heading h2 { margin: 0 0 20px; color: var(--blue-deep); font-size: clamp(28px,3vw,40px); font-weight: 400; line-height: 1.15; letter-spacing: -.03em; }
-.booking-faq-heading > p:last-child { margin: 0 0 36px; color: #626873; font-size: 16px; line-height: 1.65; }
-.booking-faq .faq-answer { max-width: 850px; }
-.booking-faq-closing { display: flex; flex-direction: column; align-items: center; margin-top: 48px; padding-top: 40px; text-align: center; }
-.booking-faq-closing p { margin: 0 0 10px; color: var(--blue-deep); font-size: clamp(24px,3vw,32px); line-height: 1.25; }
-.booking-faq-closing > span { color: #626873; font-size: 16px; line-height: 1.6; }
-.booking-faq-closing .button { margin-top: 24px; }
-@media (max-width: 760px) {
-  .booking-faq { padding: 44px 24px; }
-  .booking-faq .faq-list summary { gap: 16px; font-size: 17px; }
-  .booking-faq-closing .button { width: 100%; justify-content: space-between; }
+.booking-closing { display: flex; justify-content: center; padding: 24px clamp(24px,7.3vw,112px) 32px; background: white; }
+@media (max-width: 520px) {
+  .booking-closing .button { width: 100%; }
 }
