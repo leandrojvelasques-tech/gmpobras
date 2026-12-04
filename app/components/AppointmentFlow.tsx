@@ -6,10 +6,7 @@ import { ArrowLeft, ArrowRight, CalendarDays, Check, ChevronLeft, ChevronRight, 
 import Image from 'next/image';
 import { argentinaDate, availableTimes, firstAvailableDate, formatAppointmentDate, lastBookingMonth, nextAvailableSlots } from '../../lib/appointment-schedule.mjs';
 import { ProjectCards } from './ProjectCards';
-import { FaqList } from './FaqList';
 import { SiteFooter } from './SiteFooter';
-import { bookingFaqs } from '../data/faqs';
-import { projects } from '../data/projects';
 import { whatsappUrl, whatsappDisplay, contactEmail } from '../../lib/contact';
 import { readBookingReceipt, bookingReceiptKey } from '../../lib/booking-receipt.mjs';
 import { googleCalendarLink } from '../../lib/appointment-email.mjs';
@@ -20,7 +17,6 @@ const projectStages = ['Todavía es una idea inicial', 'Ya tengo terreno o inmue
 const initialDetails = { projectType: '', city: '', address: '', projectDetail: '', stage: '', budget: '', materialLink: '' };
 const officeAddress = 'Ramos Mejía 298 · Comodoro Rivadavia';
 const officeMapUrl = 'https://www.google.com/maps/dir/?api=1&destination=Ramos+Mej%C3%ADa+298%2C+Comodoro+Rivadavia%2C+Chubut';
-const featuredProject = projects.find(project => project.slug === 'vivienda-gabriel-ambrozy');
 const projectWhatsAppUrl = `${whatsappUrl}?text=${encodeURIComponent('Hola, Gustavo. Quiero consultar por una obra en ___')}`;
 const scheduleWhatsAppUrl = `${whatsappUrl}?text=${encodeURIComponent('Hola, Gustavo. Quisiera coordinar una consulta en otro horario. ¿Podemos buscar una opción?')}`;
 
@@ -194,17 +190,9 @@ export function AppointmentFlow({ thankYou = false, preview = false }: { thankYo
 
             {!thankYou && (
               <div className="booking-intro-actions">
-                <a className="button booking-intro-schedule" href="#elegir-turno"><CalendarDays size={18} aria-hidden="true" /> Elegir horario</a>
-                <a className="button booking-intro-whatsapp" href={projectWhatsAppUrl} target="_blank" rel="noreferrer" onClick={() => trackWhatsAppClick('intro')}><MessageCircle size={18} aria-hidden="true" /> Consultar por WhatsApp</a>
+                <a className="button booking-green-action" href="#elegir-turno"><CalendarDays size={18} aria-hidden="true" /> Elegir horario</a>
+                <a className="button booking-green-action" href={projectWhatsAppUrl} target="_blank" rel="noreferrer" onClick={() => trackWhatsAppClick('intro')}><MessageCircle size={18} aria-hidden="true" /> Consultar por WhatsApp</a>
               </div>
-            )}
-            {!thankYou && featuredProject?.heroImage && (
-              <a className="booking-featured-project" href={`/proyectos/${featuredProject.slug}`}>
-                <span className="booking-featured-photo">
-                  <Image src={featuredProject.heroImage.src} alt={featuredProject.heroImage.alt} fill sizes="104px" />
-                </span>
-                <span className="booking-featured-copy"><strong>Vivienda familiar con Cassaforma</strong><span>Ver obra y fotos <ArrowRight size={16} aria-hidden="true" /></span></span>
-              </a>
             )}
             {!thankYou && <p className="booking-stage-note">Podés consultar en cualquier etapa, aunque todavía no tengas planos o la obra ya esté iniciada. <strong>La consulta inicial no tiene costo.</strong></p>}
           </div>
@@ -261,7 +249,7 @@ export function AppointmentFlow({ thankYou = false, preview = false }: { thankYo
               </>}
               <div className="booking-alternative">
                 {availabilityFailed ? <strong role="alert">No pudimos consultar los horarios.</strong> : noUpcomingSlots ? <strong role="status">No hay turnos disponibles por ahora.</strong> : <strong>¿No te sirven estos horarios?</strong>}
-                <a href={scheduleWhatsAppUrl} target="_blank" rel="noreferrer" onClick={() => trackWhatsAppClick('horarios')}><MessageCircle size={18} aria-hidden="true" /> Coordinar otro horario por WhatsApp</a>
+                <a className="booking-green-action" href={scheduleWhatsAppUrl} target="_blank" rel="noreferrer" onClick={() => trackWhatsAppClick('horarios')}><MessageCircle size={18} aria-hidden="true" /> Coordinar otro horario por WhatsApp</a>
               </div>
               {upcomingSlots.length > 0 && showCalendar && <div id="booking-full-calendar" className="booking-calendar-layout">
                 <div className="booking-calendar">
@@ -319,11 +307,11 @@ export function AppointmentFlow({ thankYou = false, preview = false }: { thankYo
           <div className="booking-evidence-heading"><p className="section-kicker">Obras y experiencias reales</p><h2 id="booking-evidence-title">Conocé nuestras obras.</h2><p>Fotos, etapas y testimonios de cada proyecto.</p></div>
           <div className="projects-page-grid"><ProjectCards nested /></div>
         </section>
-        <section className="booking-faq" aria-labelledby="booking-faq-title">
-          <div className="booking-faq-heading"><p className="section-kicker">Preguntas frecuentes</p><h2 id="booking-faq-title">Antes de tu consulta.</h2><p>Respuestas sobre precios, presupuesto y cómo empezar tu obra.</p></div>
-          <FaqList items={bookingFaqs} showLinks={false} />
-          <div className="booking-faq-closing"><p>Conversá con Gustavo sobre tu proyecto.</p><span>La consulta inicial no tiene costo.</span><a className="button button-primary" href="#elegir-turno" onClick={() => { setSelectedTime(''); setShowCalendar(true); }}>Agendar horario<ArrowRight size={18} aria-hidden="true" /></a></div>
-        </section>
+        <div className="booking-closing">
+          <a className="button booking-green-action" href="#elegir-turno">
+            Agendar horario<ArrowRight size={18} aria-hidden="true" />
+          </a>
+        </div>
         <SiteFooter />
       </>}
     </main>
